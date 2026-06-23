@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop — Pre-Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D1A;
+    --card: #13132A;
+    --card2: #1A1A35;
+    --accent: #7C6DFA;
+    --accent2: #A78BFA;
+    --glow: rgba(124,109,250,0.18);
+    --text: #F0EEFF;
+    --muted: #8882AA;
+    --border: rgba(124,109,250,0.22);
+    --success: #34D399;
+    --pill-bg: rgba(124,109,250,0.13);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+  }
+
+  /* Background grid lines */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,109,250,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,109,250,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+  .orb1 { width: 400px; height: 400px; background: #4C3FA0; top: -100px; left: -100px; }
+  .orb2 { width: 300px; height: 300px; background: #6D28D9; bottom: 10%; right: -80px; }
+
+  .wrap {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 720px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff 0%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    padding: 0 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Step cards */
+  .step {
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: slideUp 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .step.active { display: flex; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+
+  .step-eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+  .step-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* Inputs */
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  input[type=text], textarea, select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    resize: vertical;
+  }
+  input[type=text]:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    background: rgba(124,109,250,0.07);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  input::placeholder, textarea::placeholder { color: #4A4770; }
+  select option { background: #1A1A35; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* Struggle chips */
+  .chip-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .chip {
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    color: var(--accent2);
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .chip:hover { background: rgba(124,109,250,0.22); }
+  .chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: scale(1.04);
+  }
+
+  /* Claude task tiles */
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .task-tile {
+    background: var(--card2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .task-tile:hover { border-color: var(--accent); background: rgba(124,109,250,0.07); }
+  .task-tile.selected {
+    border-color: var(--accent);
+    background: rgba(124,109,250,0.13);
+  }
+  .task-tile.selected .tile-icon { color: var(--accent); }
+  .tile-icon { font-size: 22px; line-height: 1; }
+  .tile-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .tile-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* Rating stars */
+  .star-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .star {
+    font-size: 28px; cursor: pointer;
+    color: rgba(255,255,255,0.15);
+    transition: color 0.1s, transform 0.1s;
+    user-select: none;
+  }
+  .star:hover, .star.lit { color: #FBBF24; transform: scale(1.15); }
+
+  /* Slider */
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%; height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    outline: none;
+    padding: 0; border: none; box-shadow: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px var(--glow);
+    transition: transform 0.1s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* Nav buttons */
+  .nav { display: flex; gap: 12px; justify-content: flex-end; padding-top: 0.5rem; }
+  .btn-back {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-next {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-next:hover { background: #6B5CE7; box-shadow: 0 4px 20px var(--glow); transform: translateY(-1px); }
+  .btn-next:active { transform: scale(0.97); }
+
+  /* Thank you screen */
+  .thankyou {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    gap: 1.5rem;
+    animation: slideUp 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .thankyou.active { display: flex; }
+  .ty-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .ty-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #34D399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .ty-sub { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 400px; }
+  .ty-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    width: 100%;
+    max-width: 520px;
+    text-align: left;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .ty-row { display: flex; flex-direction: column; gap: 3px; }
+  .ty-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .ty-value { font-size: 14px; color: var(--text); }
+
+  @media (max-width: 540px) {
+    .field-row { grid-template-columns: 1fr; }
+    .task-grid { grid-template-columns: 1fr 1fr; }
+    .card { padding: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="wrap">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">Pre-Workshop Survey</div>
+    <h1>Tell us about your work</h1>
+    <p>Help us tailor the AI workshop to challenges you actually face. Takes about 2 minutes.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="step-label">Step 1 of 4</span>
+      <span id="step-pct">25%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:25%"></div></div>
+  </div>
+
+  <!-- Step 1: Identity -->
+  <div class="step active" id="step-1">
+    <div class="card">
+      <div class="step-eyebrow">About you</div>
+      <div class="step-title">Who are you?</div>
+      <div class="step-hint">Let's start with the basics — your name and what you do.</div>
+      <div class="field-row" style="margin-bottom:1rem;">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" id="name" placeholder="e.g. Alex Nguyen" />
+        </div>
+        <div class="field">
+          <label>Department / Team</label>
+          <input type="text" id="dept" placeholder="e.g. Marketing" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Your position / role</label>
+        <input type="text" id="position" placeholder="e.g. Senior Project Manager" />
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-next" onclick="goTo(2)">Next <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- Step 2: Struggles -->
+  <div class="step" id="step-2">
+    <div class="card">
+      <div class="step-eyebrow">Daily challenges</div>
+      <div class="step-title">What slows you down?</div>
+      <div class="step-hint">Pick any that ring true — then describe your biggest pain in your own words.</div>
+      <div class="chip-grid" id="struggle-chips">
+        <div class="chip" onclick="toggleChip(this)">📊 Too many reports to write</div>
+        <div class="chip" onclick="toggleChip(this)">📧 Inbox overload</div>
+        <div class="chip" onclick="toggleChip(this)">📁 Messy / disorganised data</div>
+        <div class="chip" onclick="toggleChip(this)">🔍 Research takes too long</div>
+        <div class="chip" onclick="toggleChip(this)">📝 Writing documents / proposals</div>
+        <div class="chip" onclick="toggleChip(this)">🔄 Repetitive copy-paste tasks</div>
+        <div class="chip" onclick="toggleChip(this)">📅 Meeting follow-ups & summaries</div>
+        <div class="chip" onclick="toggleChip(this)">🌐 Language / translation barriers</div>
+        <div class="chip" onclick="toggleChip(this)">📉 Making sense of numbers</div>
+        <div class="chip" onclick="toggleChip(this)">🤝 Preparing presentations</div>
+        <div class="chip" onclick="toggleChip(this)">⏱️ Last-minute requests</div>
+        <div class="chip" onclick="toggleChip(this)">📖 Reading long documents</div>
+      </div>
+      <div class="field">
+        <label>Describe your biggest daily struggle (in your own words)</label>
+        <textarea id="struggle-text" rows="3" placeholder="e.g. I spend 2 hours every Monday compiling data from 5 different spreadsheets into one summary report..."></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+      <button class="btn-next" onclick="goTo(3)">Next <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- Step 3: Claude Tasks -->
+  <div class="step" id="step-3">
+    <div class="card">
+      <div class="step-eyebrow">AI use cases</div>
+      <div class="step-title">What would you want Claude to do for you?</div>
+      <div class="step-hint">Select any tasks you'd love to hand off to AI. Pick as many as you like.</div>
+      <div class="task-grid" id="task-tiles">
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">📄</div>
+          <div class="tile-label">Summarise long docs</div>
+          <div class="tile-sub">Reports, contracts, policies</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">✍️</div>
+          <div class="tile-label">Draft emails & messages</div>
+          <div class="tile-sub">Professional, polished replies</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🧹</div>
+          <div class="tile-label">Clean messy data</div>
+          <div class="tile-sub">Fix Excel sheets, fill gaps</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">📊</div>
+          <div class="tile-label">Build charts & visuals</div>
+          <div class="tile-sub">From raw numbers to graphs</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🔍</div>
+          <div class="tile-label">Research & fact-check</div>
+          <div class="tile-sub">Background info quickly</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🗒️</div>
+          <div class="tile-label">Write meeting minutes</div>
+          <div class="tile-sub">Notes → structured summary</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🌐</div>
+          <div class="tile-label">Translate content</div>
+          <div class="tile-sub">Docs, emails, presentations</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🎯</div>
+          <div class="tile-label">Build slide decks</div>
+          <div class="tile-sub">Outline & content for PPT</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">📋</div>
+          <div class="tile-label">Create SOPs / templates</div>
+          <div class="tile-sub">Standard documents & forms</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">💡</div>
+          <div class="tile-label">Brainstorm ideas</div>
+          <div class="tile-sub">Campaigns, strategies, plans</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">📈</div>
+          <div class="tile-label">Analyse reports</div>
+          <div class="tile-sub">Spot trends & insights</div>
+        </div>
+        <div class="task-tile" onclick="toggleTile(this)">
+          <div class="tile-icon">🤖</div>
+          <div class="tile-label">Automate repetitive tasks</div>
+          <div class="tile-sub">Scripts, formulas, workflows</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Any specific file or task type you'd like to bring to the workshop?</label>
+        <textarea id="specific-task" rows="2" placeholder="e.g. I have a 40-page supplier contract I need to review weekly — I'd love to just ask questions about it..."></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(2)">← Back</button>
+      <button class="btn-next" onclick="goTo(4)">Next <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- Step 4: Readiness -->
+  <div class="step" id="step-4">
+    <div class="card">
+      <div class="step-eyebrow">Your readiness</div>
+      <div class="step-title">One last thing</div>
+      <div class="step-hint">Help us set the right level for everyone.</div>
+
+      <div style="margin-bottom:1.8rem;">
+        <label style="margin-bottom:10px; display:block;">How familiar are you with AI tools right now?</label>
+        <input type="range" id="ai-level" min="1" max="5" value="2" oninput="updateSlider(this)" />
+        <div class="slider-labels">
+          <span>Never tried</span>
+          <span>Occasionally</span>
+          <span>Use daily</span>
+        </div>
+        <div style="text-align:center; margin-top:10px; font-size:13px; color:var(--accent2);" id="slider-label">Heard of it, tried once or twice</div>
+      </div>
+
+      <div style="margin-bottom:1.8rem;">
+        <label style="margin-bottom:10px; display:block;">How excited are you for this workshop?</label>
+        <div class="star-row" id="star-row">
+          <span class="star" onclick="rateStar(1)">★</span>
+          <span class="star" onclick="rateStar(2)">★</span>
+          <span class="star" onclick="rateStar(3)">★</span>
+          <span class="star" onclick="rateStar(4)">★</span>
+          <span class="star" onclick="rateStar(5)">★</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Anything else you'd like the trainers to know?</label>
+        <textarea id="extra" rows="3" placeholder="e.g. I'm a visual learner, please show real examples. / I'm worried AI will replace my job. / I'd love to know how to use it in [specific context]..."></textarea>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="goTo(3)">← Back</button>
+      <button class="btn-next" onclick="submit()" style="background: linear-gradient(135deg, #7C6DFA, #34D399);">Submit ✓</button>
+    </div>
+  </div>
+
+  <!-- Thank you -->
+  <div class="thankyou" id="thankyou">
+    <div class="ty-icon">✓</div>
+    <div class="ty-title">You're all set!</div>
+    <div class="ty-sub">Thanks for filling this in. The trainers will use your responses to make the workshop as useful as possible for you.</div>
+    <div class="ty-summary" id="summary-box"></div>
+    <button class="btn-back" onclick="resetForm()" style="margin-top:0.5rem;">Submit another response</button>
+  </div>
+</div>
+
+<script>
+let currentStep = 1;
+let starRating = 0;
+
+const sliderLabels = {
+  1: "Never tried AI tools before",
+  2: "Heard of it, tried once or twice",
+  3: "Use it occasionally for simple tasks",
+  4: "Use it regularly and comfortably",
+  5: "Power user — use AI tools daily"
+};
+
+function goTo(step) {
+  document.getElementById(`step-${currentStep}`)?.classList.remove('active');
+  currentStep = step;
+  document.getElementById(`step-${step}`)?.classList.add('active');
+  const pct = Math.round((step / 4) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-label').textContent = `Step ${step} of 4`;
+  document.getElementById('step-pct').textContent = pct + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleChip(el) { el.classList.toggle('selected'); }
+function toggleTile(el) { el.classList.toggle('selected'); }
+
+function updateSlider(el) {
+  document.getElementById('slider-label').textContent = sliderLabels[el.value];
+}
+
+function rateStar(n) {
+  starRating = n;
+  document.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('lit', i < n);
+  });
+}
+
+function getSelected(containerSelector) {
+  return [...document.querySelectorAll(containerSelector + ' .selected')]
+    .map(el => el.textContent.trim().replace(/^[\p{Emoji}]\s*/u, '').trim())
+    .join(', ');
+}
+
+function submit() {
+  const name = document.getElementById('name').value || '—';
+  const dept = document.getElementById('dept').value || '—';
+  const position = document.getElementById('position').value || '—';
+  const struggles = getSelected('#struggle-chips') || '—';
+  const struggleText = document.getElementById('struggle-text').value || '—';
+  const tasks = getSelected('#task-tiles') || '—';
+  const specificTask = document.getElementById('specific-task').value || '—';
+  const level = sliderLabels[document.getElementById('ai-level').value];
+  const extra = document.getElementById('extra').value || '—';
+
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.querySelector('.progress-wrap').style.display = 'none';
+
+  const box = document.getElementById('summary-box');
+  box.innerHTML = `
+    <div class="ty-row"><div class="ty-label">Name & Role</div><div class="ty-value">${name} — ${position} (${dept})</div></div>
+    <div class="ty-row"><div class="ty-label">Struggles selected</div><div class="ty-value">${struggles}</div></div>
+    <div class="ty-row"><div class="ty-label">In their words</div><div class="ty-value">${struggleText}</div></div>
+    <div class="ty-row"><div class="ty-label">AI tasks of interest</div><div class="ty-value">${tasks}</div></div>
+    <div class="ty-row"><div class="ty-label">Specific request</div><div class="ty-value">${specificTask}</div></div>
+    <div class="ty-row"><div class="ty-label">AI familiarity</div><div class="ty-value">${level}</div></div>
+    <div class="ty-row"><div class="ty-label">Excitement (stars)</div><div class="ty-value">${starRating > 0 ? '★'.repeat(starRating) + '☆'.repeat(5 - starRating) : '—'}</div></div>
+    ${extra !== '—' ? `<div class="ty-row"><div class="ty-label">Extra note</div><div class="ty-value">${extra}</div></div>` : ''}
+  `;
+  document.getElementById('thankyou').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  document.getElementById('thankyou').classList.remove('active');
+  document.querySelector('.progress-wrap').style.display = '';
+  document.getElementById('name').value = '';
+  document.getElementById('dept').value = '';
+  document.getElementById('position').value = '';
+  document.getElementById('struggle-text').value = '';
+  document.getElementById('specific-task').value = '';
+  document.getElementById('extra').value = '';
+  document.querySelectorAll('.chip.selected, .task-tile.selected').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('lit'));
+  starRating = 0;
+  document.getElementById('ai-level').value = 2;
+  document.getElementById('slider-label').textContent = sliderLabels[2];
+  goTo(1);
+}
+</script>
+</body>
+</html>
